@@ -23,19 +23,19 @@ public final class Constants {
 
   public static class CAN_IDS{
 
-    public static final int IntakeWheels = 10;
-    public static final int IntakeArm = 11;
-    public static final int ElevatorLeft = 12;
-    public static final int ElevatorRight = 13;
-    public static final int PivotMotor = 14;
-    public static final int ScoreMotor = 15;
+    public static final int IntakeWheels = 20;
+    public static final int IntakeArm = 21;
+    public static final int ElevatorLeft = 22;
+    public static final int ElevatorRight = 23;
+    public static final int PivotMotor = 24;
+    public static final int ScoreMotor = 25;
 
-    public static final int PivotEncoder = 16;
-    public static final int ScoreEncoder = 17;
-    public static final int ElevatorEncoder = 18;
+    public static final int PivotEncoder = 26;
+    public static final int ScoreEncoder = 27;
+    public static final int ElevatorEncoder = 28;
 
-    public static final int CarrotRange = 19;
-    public static final int ScoreRange = 20;
+    public static final int CarrotRange = 29;
+    public static final int ScoreRange = 30;
 
 
   }
@@ -64,11 +64,11 @@ public final class Constants {
 
    public static class Intake {
 
-    public static final double INTAKE_SPEED = 0.9;
+    public static final double INTAKE_SPEED = 0.2;
     public static final double DEPLOY_SLOT0_KP = 5.0;
     public static final double DEPLOY_SLOT1_KP = 1.5;
     public static final double DeploySpeed = 0.1;
-    public static final double AutoDeploySpeed = 0.5;
+    public static final double AutoDeploySpeed = 0.2;
 
     public static final double DEPLOY_MIN = 0;
     public static final double DEPLOY_MAX = 0.1;

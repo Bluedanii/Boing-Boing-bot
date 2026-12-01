@@ -145,7 +145,7 @@ public void midDeploy (double speed){
   }
     */
 public double getAngleEncoder() {
-    return ((PivotEncoder.getPosition().getValueAsDouble() - Constants.Intake.DEPLOY_MAX) * 360 + 86.1) % 360;
+    return ((PivotEncoder.getPosition().getValueAsDouble() - Constants.Intake.DEPLOY_MAX) * -360 -34.8) % 360;
     
     }
     
