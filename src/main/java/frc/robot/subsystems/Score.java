@@ -94,7 +94,7 @@ public void autopivotoven(double speed){
   } 
   else {
     // Safe to move
-    PivotMotor.set(Constants.Score.PivotSpeed);
+    PivotMotor.set(speed);
   }
 }
 
@@ -140,7 +140,7 @@ public void deployBrake() {
   }
 
 public double getAngleEncoder() {
-  return ((ScoreEncoder.getPosition().getValueAsDouble() - Constants.Score.PivotMax) * 360 + 86.1) % 360;
+  return ((ScoreEncoder.getPosition().getValueAsDouble() - Constants.Score.PivotMax) * 360 + 57) % 360;
     }
   
     public double getCarrotDistance() {

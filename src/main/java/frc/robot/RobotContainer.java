@@ -173,6 +173,7 @@ public double getLeftY()
     Player1.povUp().whileTrue(new ManualDeploy(intake, -Constants.Intake.DeploySpeed));
     Player1.povLeft().whileTrue(new ManualPivot(score, Constants.Score.PivotSpeed));
     Player1.povRight().whileTrue(new ManualPivot(score, -0.3));
+    Player1.povDown().whileTrue(new AutoPivotOven(score, Constants.Score.PivotSpeed));
 
     Player2.a().whileTrue(new AutoPivotFeed(score, Constants.Score.PivotSpeed));
     Player2.b().whileTrue(new AutoPivotHigh(score, Constants.Score.PivotSpeed));
