@@ -64,13 +64,13 @@ public final class Constants {
 
    public static class Intake {
 
-    public static final double INTAKE_SPEED = 0.2;
+    public static final double INTAKE_SPEED = 0.8;
     public static final double DEPLOY_SLOT0_KP = 5.0;
     public static final double DEPLOY_SLOT1_KP = 1.5;
     public static final double DeploySpeed = 0.1;
     public static final double AutoDeploySpeed = 0.2;
 
-    public static final double DEPLOY_MIN = 0;
+    public static final double DEPLOY_MIN = 1.5;
     public static final double DEPLOY_MAX = 0.1;
     public static final double PRETTYDEPLOY_MAX = 80.0;
     public static final double PRETTYDEPLOY_MID = 55.0;
@@ -90,7 +90,7 @@ public static class Score{
   public static final double PrettyPivotOvenMax = 0.0;
   public static final double PivotStartMin = 0.0;
   public static final double PrettyPivotStartMax = 0.0;
-  public static final double PivotSpeed = 0.0;
+  public static final double PivotSpeed = 0.3;
 }
 
 }

@@ -15,6 +15,7 @@ import frc.robot.commands.ManualDeplolyWithinReason;
 import frc.robot.commands.ManualDeploy;
 import frc.robot.commands.ManualPivot;
 import frc.robot.commands.RunIntake;
+import frc.robot.commands.RunOuttake;
 import frc.robot.commands.RunScore;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.CommandSwerveDrivetrain;
@@ -164,12 +165,14 @@ public double getLeftY()
 
 
     Player1.x().whileTrue(new RunIntake(intake));
+    Player1.leftTrigger().whileTrue(new RunOuttake(intake));
     Player1.rightTrigger().whileTrue(new RunScore(score));
     Player1.y().whileTrue(new AutoPivotFeed(score, Constants.Score.ScoreSpeed));
     Player1.b().whileTrue(new ManualDeplolyWithinReason(intake, Constants.Intake.DeploySpeed));
     Player1.a().whileTrue(new ManualDeploy(intake, Constants.Intake.DeploySpeed));
     Player1.povUp().whileTrue(new ManualDeploy(intake, -Constants.Intake.DeploySpeed));
     Player1.povLeft().whileTrue(new ManualPivot(score, Constants.Score.PivotSpeed));
+    Player1.povRight().whileTrue(new ManualPivot(score, -0.3));
 
     Player2.a().whileTrue(new AutoPivotFeed(score, Constants.Score.PivotSpeed));
     Player2.b().whileTrue(new AutoPivotHigh(score, Constants.Score.PivotSpeed));
