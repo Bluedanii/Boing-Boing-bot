@@ -87,7 +87,7 @@ public static class Score{
   public static final double PivotFeedMin = 0.0;
   public static final double PrettyPivotFeedMax = 0.0;
   public static final double PivotOvenMin = -5.0;
-  public static final double PrettyPivotOvenMax = 30.0;
+  public static final double PrettyPivotOvenMax = 70.0;
   public static final double PivotStartMin = 0.0;
   public static final double PrettyPivotStartMax = 0.0;
   public static final double PivotSpeed = 0.3;

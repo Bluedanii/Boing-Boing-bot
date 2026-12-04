@@ -85,11 +85,11 @@ public void autopivotstart(double speed){
 
 public void autopivotoven(double speed){
   double currentAngle = getAngleEncoder();
-  if (currentAngle <= Constants.Score.PivotOvenMin && speed > 0) {
+  if (currentAngle <= Constants.Score.PivotOvenMin && speed < 0) {
     stoppivot();
   }
   // Safety Check: If we are at/past the maximum limit and trying to move higher (positive speed)
-  else if (currentAngle >= Constants.Score.PrettyPivotOvenMax && speed < 0) {
+  else if (currentAngle >= Constants.Score.PrettyPivotOvenMax && speed > 0) {
     stoppivot();
   } 
   else {
