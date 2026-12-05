@@ -80,7 +80,7 @@ public final class Constants {
 
 public static class Score{
 
-  public static final double ScoreSpeed = 0.5;
+  public static final double ScoreSpeed = 0.25;
   public static final double PivotMax = 0.0;
   public static final double PrettyPivotHighMax = 0.0;
   public static final double PivotHighMin = 0.0;
@@ -88,7 +88,7 @@ public static class Score{
   public static final double PrettyPivotFeedMax = 0.0;
   public static final double PivotOvenMin = 1.0;
   public static final double PrettyPivotOvenMax = 70.0;
-  public static final double PivotStartMin = 1.0;
+  public static final double PivotStartMin = 30.0;
   public static final double PrettyPivotStartMax = 30.0;
   public static final double PivotSpeed = 0.3;
 }

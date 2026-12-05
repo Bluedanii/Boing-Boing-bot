@@ -15,6 +15,7 @@ import com.ctre.phoenix6.hardware.CANcoder;
 import com.ctre.phoenix6.hardware.CANrange;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.NeutralModeValue;
+import com.ctre.phoenix6.signals.InvertedValue;
 
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
@@ -68,8 +69,23 @@ public void manualPivot(){
   PivotMotor.set(Constants.Score.PivotSpeed);
 }
 
+public void holdAt(double targetDeg){
+  double angle = getAngleEncoder();
+  double error = targetDeg - angle;
+  double power;
+  if (Math.abs(error) < 2)  {
+    power = 0.05;
+  } else {
+    power = Math.copySign(0.3, error);
+  }
+  if (angle >=80 && power > 0 ) power = 0;
+  PivotMotor.set(-power);
+
+}
+
 public void autopivotstart(double speed){
-  double currentAngle = getAngleEncoder();
+  holdAt(Constants.Score.PivotStartMin);
+ /* double currentAngle = getAngleEncoder();
   if (currentAngle <= Constants.Score.PivotStartMin && speed < 0) {
     stoppivot();
   }
@@ -80,11 +96,12 @@ public void autopivotstart(double speed){
   else {
     // Safe to move
     PivotMotor.set(Constants.Score.PivotSpeed);
-  }
+  }*/
 }
 
 public void autopivotoven(double speed){
-  double currentAngle = getAngleEncoder();
+  holdAt(Constants.Score.PrettyPivotOvenMax);
+ /*  double currentAngle = getAngleEncoder();
   if (currentAngle <= Constants.Score.PivotOvenMin && speed < 0) {
     stoppivot();
   }
@@ -95,7 +112,7 @@ public void autopivotoven(double speed){
   else {
     // Safe to move
     PivotMotor.set(speed);
-  }
+  }*/
 }
 
 public void autopivothigh(double speed){
@@ -128,6 +145,11 @@ public void autopivotfeed(double speed){
   }
 }
 
+public void resetscore(double speed){
+double currentAngle = getAngleEncoder();
+
+
+}
 
 public void stoppivot(){
   PivotMotor.set(0);
@@ -137,6 +159,7 @@ public void deployBrake() {
     MotorOutputConfigs motorOutput = new MotorOutputConfigs();
     motorOutput.NeutralMode = NeutralModeValue.Brake;
     PivotMotor.getConfigurator().apply(motorOutput, 0.0);
+    motorOutput.Inverted = InvertedValue.Clockwise_Positive;
   }
 
 public double getAngleEncoder() {
