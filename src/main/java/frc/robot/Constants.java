@@ -72,7 +72,7 @@ public final class Constants {
 
     public static final double DEPLOY_MIN = 1.5;
     public static final double DEPLOY_MAX = 0.1;
-    public static final double PRETTYDEPLOY_MAX = 80.0;
+    public static final double PRETTYDEPLOY_MAX = 40.0;
     public static final double PRETTYDEPLOY_MID = 55.0;
     public static final double BALL_POSITION = 4;
 
@@ -86,10 +86,10 @@ public static class Score{
   public static final double PivotHighMin = 0.0;
   public static final double PivotFeedMin = 0.0;
   public static final double PrettyPivotFeedMax = 0.0;
-  public static final double PivotOvenMin = -5.0;
+  public static final double PivotOvenMin = 1.0;
   public static final double PrettyPivotOvenMax = 70.0;
-  public static final double PivotStartMin = 0.0;
-  public static final double PrettyPivotStartMax = 0.0;
+  public static final double PivotStartMin = 1.0;
+  public static final double PrettyPivotStartMax = 30.0;
   public static final double PivotSpeed = 0.3;
 }
 

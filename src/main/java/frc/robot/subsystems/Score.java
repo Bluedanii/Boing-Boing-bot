@@ -70,11 +70,11 @@ public void manualPivot(){
 
 public void autopivotstart(double speed){
   double currentAngle = getAngleEncoder();
-  if (currentAngle <= Constants.Score.PivotStartMin && speed > 0) {
+  if (currentAngle <= Constants.Score.PivotStartMin && speed < 0) {
     stoppivot();
   }
   // Safety Check: If we are at/past the maximum limit and trying to move higher (positive speed)
-  else if (currentAngle >= Constants.Score.PrettyPivotStartMax && speed < 0) {
+  else if (currentAngle >= Constants.Score.PrettyPivotStartMax && speed > 0) {
     stoppivot();
   } 
   else {
@@ -100,11 +100,11 @@ public void autopivotoven(double speed){
 
 public void autopivothigh(double speed){
   double currentAngle = getAngleEncoder();
-  if (currentAngle <= Constants.Score.PivotHighMin && speed > 0) {
+  if (currentAngle <= Constants.Score.PivotHighMin && speed < 0) {
     stoppivot();
   }
   // Safety Check: If we are at/past the maximum limit and trying to move higher (positive speed)
-  else if (currentAngle >= Constants.Score.PrettyPivotHighMax && speed < 0) {
+  else if (currentAngle >= Constants.Score.PrettyPivotHighMax && speed > 0) {
     stoppivot();
   } 
   else {
@@ -115,11 +115,11 @@ public void autopivothigh(double speed){
 
 public void autopivotfeed(double speed){
   double currentAngle = getAngleEncoder();
-  if (currentAngle <= Constants.Score.PivotFeedMin && speed > 0) {
+  if (currentAngle <= Constants.Score.PivotFeedMin && speed < 0) {
     stoppivot();
   }
   // Safety Check: If we are at/past the maximum limit and trying to move higher (positive speed)
-  else if (currentAngle >= Constants.Score.PrettyPivotFeedMax && speed < 0) {
+  else if (currentAngle >= Constants.Score.PrettyPivotFeedMax && speed > 0) {
     stoppivot();
   } 
   else {

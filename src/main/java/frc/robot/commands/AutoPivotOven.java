@@ -26,9 +26,9 @@ public class AutoPivotOven extends Command {
   // Called when the command is initially scheduled.
   @Override
   public void initialize() {
-   // if (brake){
-     // score.deployBrake();
-   // }//
+    if (brake){
+     score.deployBrake();
+    }
   }
 
   // Called every time the scheduler runs while the command is scheduled.
