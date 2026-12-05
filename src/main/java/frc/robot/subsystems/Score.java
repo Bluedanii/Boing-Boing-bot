@@ -17,6 +17,7 @@ import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 import com.ctre.phoenix6.signals.InvertedValue;
 
+import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
@@ -72,12 +73,8 @@ public void manualPivot(){
 public void holdAt(double targetDeg){
   double angle = getAngleEncoder();
   double error = targetDeg - angle;
-  double power;
-  if (Math.abs(error) < 2)  {
-    power = 0.05;
-  } else {
-    power = Math.copySign(0.3, error);
-  }
+  double power = error * 0.01 + 0.05;
+    power = MathUtil.clamp(power, -0.15, 0.3);
   if (angle >=80 && power > 0 ) power = 0;
   PivotMotor.set(-power);
 
