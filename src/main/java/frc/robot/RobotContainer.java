@@ -27,9 +27,11 @@ import frc.robot.Telemetry;
 import com.ctre.phoenix6.swerve.SwerveModule.DriveRequestType;
 import com.ctre.phoenix6.swerve.SwerveRequest;
 
+import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
+import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import edu.wpi.first.wpilibj2.command.button.RobotModeTriggers;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 
@@ -62,20 +64,32 @@ public class RobotContainer {
 
   private final CommandXboxController Player1 = new CommandXboxController(0);
   private final CommandXboxController Player2 = new CommandXboxController(1);
-  private final 
+  private final GenericHID Player3 = new GenericHID(2);
 
   // Replace with CommandPS4Controller or CommandJoystick if needed
   private final CommandXboxController m_driverController =
       new CommandXboxController(OperatorConstants.kDriverControllerPort);
 
+    public int BottonOneArcade = 12;
+    public int BottonTenArcade = 5;
+    public int BottonThreeArcade = 4;
+    public int BottonTwoArcade = 11;
+    public int BottonSelectArcade =10;
+    public int BottonFiveArcade = 9;
+    public int BottonEightArcade = 6;
+    public int BottonNineArcade = 7;
+    public int BottonSixArcade = 8;
+    public int BottonHumanArcade = 3;
+    public int BottonFourArcade = 2;
+    public int BottonSevenArcade = 1;
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
     // Configure the trigger bindings
     intake = new Intake();
     score = new Score();
 
-    configureBindings();
-  }
+    configureBindings();}
+
 public double getLeftY()
     {
         double player1 = Player1.getLeftY();
@@ -143,6 +157,19 @@ public double getLeftY()
 
  private void configureBindings() {
 
+    JoystickButton BottonOne = new JoystickButton(Player3, BottonOneArcade);
+    JoystickButton BottonTwo = new JoystickButton(Player3, BottonTwoArcade);
+    JoystickButton BottonThree = new JoystickButton(Player3, BottonTwoArcade);
+    JoystickButton BottonFour = new JoystickButton(Player3, BottonTwoArcade);
+    JoystickButton BottonFive = new JoystickButton(Player3, BottonTwoArcade);
+    JoystickButton BottonSix = new JoystickButton(Player3, BottonTwoArcade);
+    JoystickButton BottonSeven = new JoystickButton(Player3, BottonTwoArcade);
+    JoystickButton BottonEight = new JoystickButton(Player3, BottonTwoArcade);
+    JoystickButton BottonNine = new JoystickButton(Player3, BottonTwoArcade);
+    JoystickButton BottonTen = new JoystickButton(Player3, BottonTwoArcade);
+    JoystickButton BottonSelect = new JoystickButton(Player3, BottonSelectArcade);
+    JoystickButton BottonHuman = new JoystickButton(Player3, BottonHumanArcade);
+
     configureDrivetrain();
  drivetrain.setDefaultCommand(
             // Drivetrain will execute this command periodically
@@ -181,6 +208,20 @@ public double getLeftY()
     Player2.b().whileTrue(new AutoPivotHigh(score, Constants.Score.PivotSpeed));
     Player2.x().whileTrue(new AutoPivotOven(score, Constants.Score.PivotSpeed));
     Player2.y().whileTrue(new AutoPivotStart(score, Constants.Score.PivotSpeed));
+
+    BottonOne.onTrue(new AutoPivotFeed(score, Constants.Score.PivotSpeed));
+    BottonTwo.onTrue(new AutoPivotHigh(score, Constants.Score.PivotSpeed));
+    BottonThree.onTrue(new AutoPivotOven(score, Constants.Score.PivotSpeed));
+    BottonFour.whileTrue(new ManualPivot(score,Constants.Score.PivotSpeed));
+    BottonFive.whileTrue(new ManualPivot(score,-Constants.Score.PivotSpeed));
+    //BottonSix elevator up
+    //BottonSeven elevator down
+    BottonEight.onTrue(new ManualDeplolyWithinReason(intake, -Constants.Intake.AutoDeploySpeed));
+    BottonNine.whileTrue(new ManualDeploy(intake, Constants.Intake.DeploySpeed));
+    BottonTen.whileTrue(new ManualDeploy(intake, -Constants.Intake.DeploySpeed));
+    BottonSelect.onTrue(new AutoPivotStart(score, Constants.Score.PivotSpeed));
+    BottonHuman.onTrue(new ManualDeplolyWithinReason(intake, -Constants.Intake.AutoDeploySpeed));
+
 
   }
 
