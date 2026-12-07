@@ -18,6 +18,7 @@ import com.ctre.phoenix6.signals.NeutralModeValue;
 import com.ctre.phoenix6.signals.InvertedValue;
 
 import edu.wpi.first.math.MathUtil;
+import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
@@ -31,6 +32,10 @@ public class Score extends SubsystemBase {
 
   private final StatusSignal<edu.wpi.first.units.measure.Angle> m_ScorePosition;
   private final VoltageOut m_voltageOut = new VoltageOut(.5);
+  
+  private final PIDController pivotPid =
+    new PIDController(Constants.Score.PivotKP, 0, Constants.Score.PivotKD);
+
 
 
   /** Creates a new Score. */
@@ -50,6 +55,7 @@ public class Score extends SubsystemBase {
     slot1ConfigsDown.kP = Constants.Intake.DEPLOY_SLOT1_KP;
     slot1ConfigsDown.kI = 0.0;
     slot1ConfigsDown.kD = 0.0;
+
 
     m_ScorePosition = PivotMotor.getPosition();
   }
@@ -72,12 +78,12 @@ public void manualPivot(){
 
 public void holdAt(double targetDeg){
   double angle = getAngleEncoder();
-  double error = targetDeg - angle;
-  double power = error * 0.01 + 0.05;
-    power = MathUtil.clamp(power, -0.15, 0.3);
-  if (angle >=80 && power > 0 ) power = 0;
-  PivotMotor.set(-power);
-
+  double gravityVolts = Constants.Score.PivotKG
+    * Math.cos(Math.toRadians(angle - Constants.Score.PivotLevelDeg));
+  double pidVolts = pivotPid.calculate(angle, targetDeg);
+  double volts = MathUtil.clamp(pidVolts + gravityVolts, -3.0, 6.0);
+  if (angle >= 80 && volts > 0) volts = 0;
+  PivotMotor.setControl(m_voltageOut.withOutput(-volts));
 }
 
 public void autopivotstart(double speed){
