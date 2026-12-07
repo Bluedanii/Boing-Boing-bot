@@ -159,14 +159,14 @@ public double getLeftY()
 
     JoystickButton BottonOne = new JoystickButton(Player3, BottonOneArcade);
     JoystickButton BottonTwo = new JoystickButton(Player3, BottonTwoArcade);
-    JoystickButton BottonThree = new JoystickButton(Player3, BottonTwoArcade);
-    JoystickButton BottonFour = new JoystickButton(Player3, BottonTwoArcade);
-    JoystickButton BottonFive = new JoystickButton(Player3, BottonTwoArcade);
-    JoystickButton BottonSix = new JoystickButton(Player3, BottonTwoArcade);
-    JoystickButton BottonSeven = new JoystickButton(Player3, BottonTwoArcade);
-    JoystickButton BottonEight = new JoystickButton(Player3, BottonTwoArcade);
-    JoystickButton BottonNine = new JoystickButton(Player3, BottonTwoArcade);
-    JoystickButton BottonTen = new JoystickButton(Player3, BottonTwoArcade);
+    JoystickButton BottonThree = new JoystickButton(Player3, BottonThreeArcade);
+    JoystickButton BottonFour = new JoystickButton(Player3, BottonFourArcade);
+    JoystickButton BottonFive = new JoystickButton(Player3, BottonFiveArcade);
+    JoystickButton BottonSix = new JoystickButton(Player3, BottonSixArcade);
+    JoystickButton BottonSeven = new JoystickButton(Player3, BottonSevenArcade);
+    JoystickButton BottonEight = new JoystickButton(Player3, BottonEightArcade);
+    JoystickButton BottonNine = new JoystickButton(Player3, BottonNineArcade);
+    JoystickButton BottonTen = new JoystickButton(Player3, BottonTenArcade);
     JoystickButton BottonSelect = new JoystickButton(Player3, BottonSelectArcade);
     JoystickButton BottonHuman = new JoystickButton(Player3, BottonHumanArcade);
 
@@ -208,6 +208,7 @@ public double getLeftY()
     Player2.b().whileTrue(new AutoPivotHigh(score, Constants.Score.PivotSpeed));
     Player2.x().whileTrue(new AutoPivotOven(score, Constants.Score.PivotSpeed));
     Player2.y().whileTrue(new AutoPivotStart(score, Constants.Score.PivotSpeed));
+
 
     BottonOne.onTrue(new AutoPivotFeed(score, Constants.Score.PivotSpeed));
     BottonTwo.onTrue(new AutoPivotHigh(score, Constants.Score.PivotSpeed));
