@@ -66,8 +66,13 @@ public void stopscore(){
   ScoreMotor.set(0);
 }
 
+
 public void manualPivot(){
   PivotMotor.set(Constants.Score.PivotSpeed);
+}
+
+public void manualReverse(){
+  PivotMotor.set(-Constants.Score.ScoreSpeed);
 }
 
 public void holdAt(double targetDeg){
