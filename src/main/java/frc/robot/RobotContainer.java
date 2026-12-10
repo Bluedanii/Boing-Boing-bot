@@ -240,6 +240,9 @@ public double getLeftY()
       elevator.goToSetpoint(() -> Elevator.Setpoint.start)
     );
   }
+  private Command middlePosition(){
+    
+  }
   /**
    * Use this to pass the autonomous command to the main {@link Robot} class.
    *

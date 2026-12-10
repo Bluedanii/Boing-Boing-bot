@@ -95,6 +95,7 @@ public static class Score{
   public static final double PivotLevelDeg = 0.0;
   public static final double PivotKD = 0.0;
   public static final double PivotKP = 0.2;
+  public static final double PivotMiddleDeg = 60.0;
 
 }
 

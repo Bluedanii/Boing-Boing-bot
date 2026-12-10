@@ -23,6 +23,7 @@ import com.ctre.phoenix6.signals.ReverseLimitSourceValue;
 import com.ctre.phoenix6.signals.ReverseLimitTypeValue;
 import com.ctre.phoenix6.sim.ChassisReference;
 import com.ctre.phoenix6.sim.TalonFXSimState;
+import com.ctre.phoenix6.sim.InvertedValue;
 
 import edu.wpi.first.math.system.plant.DCMotor;
 import edu.wpi.first.units.measure.*;
@@ -63,7 +64,7 @@ public class Elevator extends SubsystemBase {
 
     private static final double kGearRatio = 27;
     private static final Distance kDrumRadius = Meters.of(0.025146);
-    private static final Distance kMaxHeight = Meters.of(0);
+    private static final Distance kMaxHeight = Inches.of(10);
 
     /* leader and follower motors */
     private final CANBus kCANBus = new CANBus("Bunny");
@@ -119,10 +120,11 @@ public class Elevator extends SubsystemBase {
     private static final TalonFXConfiguration leaderInitialConfigs = motorInitialConfigs.clone();
 
     /** Configs for {@link #motor_id_22}. */
-    private final TalonFXConfiguration motor_id_22Configs = leaderInitialConfigs.clone()
+    private final TalonFXConfiguration elevatorConfigs = leaderInitialConfigs.clone()
         .withMotorOutput(
             leaderInitialConfigs.MotorOutput.clone()
-                .withNeutralMode(NeutralModeValue.Coast)
+                .withNeutralMode(NeutralModeValue.Brake)
+                .withInverted(InvertedValue.Clockwise_Positive)
         )
         .withCurrentLimits(
             leaderInitialConfigs.CurrentLimits.clone()
@@ -133,10 +135,10 @@ public class Elevator extends SubsystemBase {
             leaderInitialConfigs.Slot0.clone()
                 .withKP(8)
                 .withKI(0)
-                .withKD(0.10000000149011612)
+                .withKD(0)
                 .withKS(0.2)
                 .withKV(3.24)
-                .withKA(0.20000000298023224)
+                .withKA(0)
                 .withKG(3)
                 .withGravityType(GravityTypeValue.Elevator_Static)
         )
@@ -159,9 +161,52 @@ public class Elevator extends SubsystemBase {
         )
         .withMotionMagic(
             leaderInitialConfigs.MotionMagic.clone()
-                .withMotionMagicCruiseVelocity(RotationsPerSecond.of(4))
+                .withMotionMagicCruiseVelocity(RotationsPerSecond.of(3))
                 .withMotionMagicAcceleration(RotationsPerSecondPerSecond.of(15))
-        );
+        )
+    // private final TalonFXConfiguration motor_id_22Configs = leaderInitialConfigs.clone()
+    //     .withMotorOutput(
+    //         leaderInitialConfigs.MotorOutput.clone()
+    //             .withNeutralMode(NeutralModeValue.Coast)
+    //     )
+    //     .withCurrentLimits(
+    //         leaderInitialConfigs.CurrentLimits.clone()
+    //             .withStatorCurrentLimit(Amps.of(60))
+    //             .withStatorCurrentLimitEnable(true)
+    //     )
+    //     .withSlot0(
+    //         leaderInitialConfigs.Slot0.clone()
+    //             .withKP(8)
+    //             .withKI(0)
+    //             .withKD(0.10000000149011612)
+    //             .withKS(0.2)
+    //             .withKV(3.24)
+    //             .withKA(0.20000000298023224)
+    //             .withKG(3)
+    //             .withGravityType(GravityTypeValue.Elevator_Static)
+    //     )
+    //     .withFeedback(
+    //         leaderInitialConfigs.Feedback.clone()
+    //             .withSensorToMechanismRatio(27)
+    //     )
+    //     .withHardwareLimitSwitch(
+    //         leaderInitialConfigs.HardwareLimitSwitch.clone()
+    //             .withForwardLimitEnable(true)
+    //             .withForwardLimitAutosetPositionEnable(false)
+    //             .withForwardLimitRemoteSensorID(0)
+    //             .withForwardLimitSource(ForwardLimitSourceValue.LimitSwitchPin)
+    //             .withForwardLimitType(ForwardLimitTypeValue.NormallyOpen)
+    //             .withReverseLimitAutosetPositionEnable(false)
+    //             .withReverseLimitEnable(true)
+    //             .withReverseLimitRemoteSensorID(0)
+    //             .withReverseLimitSource(ReverseLimitSourceValue.LimitSwitchPin)
+    //             .withReverseLimitType(ReverseLimitTypeValue.NormallyOpen)
+    //     )
+    //     .withMotionMagic(
+    //         leaderInitialConfigs.MotionMagic.clone()
+    //             .withMotionMagicCruiseVelocity(RotationsPerSecond.of(4))
+    //             .withMotionMagicAcceleration(RotationsPerSecondPerSecond.of(15))
+    //     );
 
     /** Configs for {@link #motor_id_23}. */
     private final TalonFXConfiguration motor_id_23Configs = leaderInitialConfigs.clone()
@@ -210,19 +255,19 @@ public class Elevator extends SubsystemBase {
 
     public Elevator() {
         for (int i = 0; i < kNumConfigAttempts; ++i) {
-            var status = motor_id_22.getConfigurator().apply(motor_id_22Configs);
+            var status = motor_id_22.getConfigurator().apply(elevatorConfigs);
             if (status.isOK()) break;
         }
         for (int i = 0; i < kNumConfigAttempts; ++i) {
-            var status = motor_id_23.getConfigurator().apply(motor_id_23Configs);
+            var status = motor_id_23.getConfigurator().apply(elevatorConfigs);
             if (status.isOK()) break;
         }
 
 
         /* set the default command to neutral output */
-        setDefaultCommand(manualDrive(() -> 0.0));
+        // setDefaultCommand(manualDrive(() -> 0.0));
         /* alternatively, the default command can hold position */
-        // setDefaultCommand(holdPosition());
+        setDefaultCommand(holdPosition());
 
         SmartDashboard.putData("Elevator", mech2d);
 
