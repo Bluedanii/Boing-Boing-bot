@@ -34,7 +34,7 @@ public class Score extends SubsystemBase {
   private final VoltageOut m_voltageOut = new VoltageOut(.5);
   
   private final PIDController pivotPid =
-    new PIDController(Constants.Score.PivotKP, 0, Constants.Score.PivotKD);
+  new PIDController(Constants.Score.PivotKP, 0, Constants.Score.PivotKD);
 
 
 
