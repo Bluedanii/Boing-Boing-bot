@@ -86,7 +86,7 @@ public void holdAt(double targetDeg){
   double gravityVolts = Constants.Score.PivotKG
     * Math.cos(Math.toRadians(angle - Constants.Score.PivotLevelDeg));
   double pidVolts = pivotPid.calculate(angle, targetDeg);
-  double volts = MathUtil.clamp(pidVolts + gravityVolts, -3.0, 6.0);
+  double volts = MathUtil.clamp(pidVolts + gravityVolts, -6.0, 6.0);
   if (angle >= 80 && volts > 0) volts = 0;
   PivotMotor.setControl(m_voltageOut.withOutput(-volts));
 }
@@ -171,7 +171,8 @@ public void deployBrake() {
   }
 
 public double getAngleEncoder() {
-  return ((ScoreEncoder.getPosition().getValueAsDouble() - Constants.Score.PivotMax) * 360 + 57) % 360;
+  double deg = (ScoreEncoder.getPosition().getValueAsDouble() - Constants.Score.PivotMax) * 360 + 57;
+  return MathUtil.inputModulus(deg, -90, 270);
     }
   
     public double getCarrotDistance() {
