@@ -39,9 +39,10 @@ import edu.wpi.first.wpilibj2.command.button.Trigger;
 public class Elevator extends SubsystemBase {
     /** Position setpoints for the elevator. */
     public enum Setpoint {
-        Ground(Rotations.of(0)),
-        Middle(Rotations.of(1)),
-        Top(Rotations.of(10));
+        Zero(Inches.of(0)),
+        start(Inches.of(1)),
+        Middle(Inches.of(6)),
+        Top(Inches.of(10));
 
         /** The position target of the setpoint in angular units. */
         public final Angle target;

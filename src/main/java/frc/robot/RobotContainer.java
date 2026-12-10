@@ -36,6 +36,7 @@ import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import edu.wpi.first.wpilibj2.command.button.RobotModeTriggers;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
+import edu.wpi.first.wpilibj2.command.Commands;
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
@@ -224,12 +225,21 @@ public double getLeftY()
     BottonEight.onTrue(new ManualDeplolyWithinReason(intake, -Constants.Intake.AutoDeploySpeed));
     BottonNine.whileTrue(new ManualDeploy(intake, Constants.Intake.DeploySpeed));
     BottonTen.whileTrue(new ManualDeploy(intake, -Constants.Intake.DeploySpeed));
-    BottonSelect.onTrue(new AutoPivotStart(score, Constants.Score.PivotSpeed));
+    // BottonSelect.onTrue(new AutoPivotStart(score, Constants.Score.PivotSpeed));
+    BottonSelect.onTrue(startPosition());
     BottonHuman.onTrue(new ManualDeplolyWithinReason(intake, -Constants.Intake.AutoDeploySpeed));
 
 
   }
 
+
+
+  private Command startPosition(){
+    return Commands.parallel(
+      new AutoPivotStart(score, Constants.Score.PivotSpeed),
+      elevator.goToSetpoint(() -> Elevator.Setpoint.start)
+    );
+  }
   /**
    * Use this to pass the autonomous command to the main {@link Robot} class.
    *
