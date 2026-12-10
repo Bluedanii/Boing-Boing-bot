@@ -20,6 +20,7 @@ import frc.robot.commands.RunOuttake;
 import frc.robot.commands.RunScore;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.CommandSwerveDrivetrain;
+import frc.robot.subsystems.Elevator;
 import frc.robot.subsystems.ExampleSubsystem;
 import frc.robot.subsystems.Intake;
 import frc.robot.subsystems.Score;
@@ -47,6 +48,7 @@ public class RobotContainer {
   private Score score;
   private Intake intake;
   private Field2d field;
+  private Elevator elevator;
     
     private static final Field2d field2d = new Field2d();
     private final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain(field);
@@ -88,6 +90,7 @@ public class RobotContainer {
     // Configure the trigger bindings
     intake = new Intake();
     score = new Score();
+    elevator = new Elevator();
 
     configureBindings();}
 

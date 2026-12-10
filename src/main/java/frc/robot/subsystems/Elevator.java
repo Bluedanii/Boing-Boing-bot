@@ -125,7 +125,7 @@ public class Elevator extends SubsystemBase {
         )
         .withCurrentLimits(
             leaderInitialConfigs.CurrentLimits.clone()
-                .withStatorCurrentLimit(Amps.of(40))
+                .withStatorCurrentLimit(Amps.of(60))
                 .withStatorCurrentLimitEnable(true)
         )
         .withSlot0(
@@ -136,7 +136,7 @@ public class Elevator extends SubsystemBase {
                 .withKS(0.2)
                 .withKV(3.24)
                 .withKA(0.20000000298023224)
-                .withKG(3.5)
+                .withKG(3)
                 .withGravityType(GravityTypeValue.Elevator_Static)
         )
         .withFeedback(
@@ -170,18 +170,18 @@ public class Elevator extends SubsystemBase {
         )
         .withCurrentLimits(
             leaderInitialConfigs.CurrentLimits.clone()
-                .withStatorCurrentLimit(Amps.of(120))
+                .withStatorCurrentLimit(Amps.of(60))
                 .withStatorCurrentLimitEnable(true)
         )
         .withSlot0(
             leaderInitialConfigs.Slot0.clone()
-                .withKP(108)
+                .withKP(8)
                 .withKI(0)
                 .withKD(0)
                 .withKS(0.2)
                 .withKV(3.24)
                 .withKA(0)
-                .withKG(0)
+                .withKG(3)
                 .withGravityType(GravityTypeValue.Elevator_Static)
         )
         .withFeedback(
@@ -233,7 +233,7 @@ public class Elevator extends SubsystemBase {
     /**
      * @return The Position of the elevator
      */
-    public Angle getPosition() {
+    public Angle getPosition22() {
         return motor_id_22Position.getValue();
     }
 
