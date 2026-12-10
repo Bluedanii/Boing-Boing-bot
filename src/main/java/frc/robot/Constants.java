@@ -23,19 +23,19 @@ public final class Constants {
 
   public static class CAN_IDS{
 
-    public static final int IntakeWheels = 10;
-    public static final int IntakeArm = 11;
-    public static final int ElevatorLeft = 12;
-    public static final int ElevatorRight = 13;
-    public static final int PivotMotor = 14;
-    public static final int ScoreMotor = 15;
+    public static final int IntakeWheels = 20;
+    public static final int IntakeArm = 21;
+    public static final int ElevatorLeft = 22;
+    public static final int ElevatorRight = 23;
+    public static final int PivotMotor = 24;
+    public static final int ScoreMotor = 25;
 
-    public static final int PivotEncoder = 16;
-    public static final int ScoreEncoder = 17;
-    public static final int ElevatorEncoder = 18;
+    public static final int PivotEncoder = 26;
+    public static final int ScoreEncoder = 27;
+    public static final int ElevatorEncoder = 28;
 
-    public static final int CarrotRange = 19;
-    public static final int ScoreRange = 20;
+    public static final int CarrotRange = 29;
+    public static final int ScoreRange = 30;
 
 
   }
@@ -64,15 +64,15 @@ public final class Constants {
 
    public static class Intake {
 
-    public static final double INTAKE_SPEED = 0.9;
+    public static final double INTAKE_SPEED = 0.8;
     public static final double DEPLOY_SLOT0_KP = 5.0;
     public static final double DEPLOY_SLOT1_KP = 1.5;
-    public static final double DeploySpeed = 0.1;
-    public static final double AutoDeploySpeed = 0.5;
+    public static final double DeploySpeed = 0.4;
+    public static final double AutoDeploySpeed = 0.2;
 
-    public static final double DEPLOY_MIN = 0;
+    public static final double DEPLOY_MIN = 1.5;
     public static final double DEPLOY_MAX = 0.1;
-    public static final double PRETTYDEPLOY_MAX = 80.0;
+    public static final double PRETTYDEPLOY_MAX = 40.0;
     public static final double PRETTYDEPLOY_MID = 55.0;
     public static final double BALL_POSITION = 4;
 
@@ -80,17 +80,23 @@ public final class Constants {
 
 public static class Score{
 
-  public static final double ScoreSpeed = 0.5;
+  public static final double ScoreSpeed = 0.25;
   public static final double PivotMax = 0.0;
   public static final double PrettyPivotHighMax = 0.0;
   public static final double PivotHighMin = 0.0;
   public static final double PivotFeedMin = 0.0;
   public static final double PrettyPivotFeedMax = 0.0;
-  public static final double PivotOvenMin = 0.0;
-  public static final double PrettyPivotOvenMax = 0.0;
-  public static final double PivotStartMin = 0.0;
-  public static final double PrettyPivotStartMax = 0.0;
-  public static final double PivotSpeed = 0.0;
+  public static final double PivotOvenMin = 1.0;
+  public static final double PrettyPivotOvenMax = 70.0;
+  public static final double PivotStartMin = 20.0;
+  public static final double PrettyPivotStartMax = 30.0;
+  public static final double PivotSpeed = 0.3;
+  public static final double PivotKG = 0.8;
+  public static final double PivotLevelDeg = 0.0;
+  public static final double PivotKD = 0.0;
+  public static final double PivotKP = 0.2;
+  public static final double PivotMiddleDeg = 60.0;
+
 }
 
 }

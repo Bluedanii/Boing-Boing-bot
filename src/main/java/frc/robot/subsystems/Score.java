@@ -15,7 +15,10 @@ import com.ctre.phoenix6.hardware.CANcoder;
 import com.ctre.phoenix6.hardware.CANrange;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.NeutralModeValue;
+import com.ctre.phoenix6.signals.InvertedValue;
 
+import edu.wpi.first.math.MathUtil;
+import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
@@ -29,6 +32,10 @@ public class Score extends SubsystemBase {
 
   private final StatusSignal<edu.wpi.first.units.measure.Angle> m_ScorePosition;
   private final VoltageOut m_voltageOut = new VoltageOut(.5);
+  
+  private final PIDController pivotPid =
+  new PIDController(Constants.Score.PivotKP, 0, Constants.Score.PivotKD);
+
 
 
   /** Creates a new Score. */
@@ -49,6 +56,7 @@ public class Score extends SubsystemBase {
     slot1ConfigsDown.kI = 0.0;
     slot1ConfigsDown.kD = 0.0;
 
+
     m_ScorePosition = PivotMotor.getPosition();
   }
 
@@ -64,47 +72,64 @@ public void stopscore(){
   ScoreMotor.set(0);
 }
 
+
 public void manualPivot(){
   PivotMotor.set(Constants.Score.PivotSpeed);
 }
 
+public void manualReverse(){
+  PivotMotor.set(-Constants.Score.ScoreSpeed);
+}
+
+public void holdAt(double targetDeg){
+  double angle = getAngleEncoder();
+  double gravityVolts = Constants.Score.PivotKG
+    * Math.cos(Math.toRadians(angle - Constants.Score.PivotLevelDeg));
+  double pidVolts = pivotPid.calculate(angle, targetDeg);
+  double volts = MathUtil.clamp(pidVolts + gravityVolts, -6.0, 6.0);
+  if (angle >= 80 && volts > 0) volts = 0;
+  PivotMotor.setControl(m_voltageOut.withOutput(-volts));
+}
+
 public void autopivotstart(double speed){
-  double currentAngle = getAngleEncoder();
-  if (currentAngle <= Constants.Score.PivotStartMin && speed > 0) {
+  holdAt(Constants.Score.PivotStartMin);
+ /* double currentAngle = getAngleEncoder();
+  if (currentAngle <= Constants.Score.PivotStartMin && speed < 0) {
     stoppivot();
   }
   // Safety Check: If we are at/past the maximum limit and trying to move higher (positive speed)
-  else if (currentAngle >= Constants.Score.PrettyPivotStartMax && speed < 0) {
+  else if (currentAngle >= Constants.Score.PrettyPivotStartMax && speed > 0) {
     stoppivot();
   } 
   else {
     // Safe to move
     PivotMotor.set(Constants.Score.PivotSpeed);
-  }
+  }*/
 }
 
 public void autopivotoven(double speed){
-  double currentAngle = getAngleEncoder();
-  if (currentAngle <= Constants.Score.PivotOvenMin && speed > 0) {
+  holdAt(Constants.Score.PrettyPivotOvenMax);
+ /*  double currentAngle = getAngleEncoder();
+  if (currentAngle <= Constants.Score.PivotOvenMin && speed < 0) {
     stoppivot();
   }
   // Safety Check: If we are at/past the maximum limit and trying to move higher (positive speed)
-  else if (currentAngle >= Constants.Score.PrettyPivotOvenMax && speed < 0) {
+  else if (currentAngle >= Constants.Score.PrettyPivotOvenMax && speed > 0) {
     stoppivot();
   } 
   else {
     // Safe to move
-    PivotMotor.set(Constants.Score.PivotSpeed);
-  }
+    PivotMotor.set(speed);
+  }*/
 }
 
 public void autopivothigh(double speed){
   double currentAngle = getAngleEncoder();
-  if (currentAngle <= Constants.Score.PivotHighMin && speed > 0) {
+  if (currentAngle <= Constants.Score.PivotHighMin && speed < 0) {
     stoppivot();
   }
   // Safety Check: If we are at/past the maximum limit and trying to move higher (positive speed)
-  else if (currentAngle >= Constants.Score.PrettyPivotHighMax && speed < 0) {
+  else if (currentAngle >= Constants.Score.PrettyPivotHighMax && speed > 0) {
     stoppivot();
   } 
   else {
@@ -115,11 +140,11 @@ public void autopivothigh(double speed){
 
 public void autopivotfeed(double speed){
   double currentAngle = getAngleEncoder();
-  if (currentAngle <= Constants.Score.PivotFeedMin && speed > 0) {
+  if (currentAngle <= Constants.Score.PivotFeedMin && speed < 0) {
     stoppivot();
   }
   // Safety Check: If we are at/past the maximum limit and trying to move higher (positive speed)
-  else if (currentAngle >= Constants.Score.PrettyPivotFeedMax && speed < 0) {
+  else if (currentAngle >= Constants.Score.PrettyPivotFeedMax && speed > 0) {
     stoppivot();
   } 
   else {
@@ -128,6 +153,11 @@ public void autopivotfeed(double speed){
   }
 }
 
+public void resetscore(double speed){
+double currentAngle = getAngleEncoder();
+
+
+}
 
 public void stoppivot(){
   PivotMotor.set(0);
@@ -137,10 +167,12 @@ public void deployBrake() {
     MotorOutputConfigs motorOutput = new MotorOutputConfigs();
     motorOutput.NeutralMode = NeutralModeValue.Brake;
     PivotMotor.getConfigurator().apply(motorOutput, 0.0);
+    motorOutput.Inverted = InvertedValue.Clockwise_Positive;
   }
 
 public double getAngleEncoder() {
-  return ((ScoreEncoder.getPosition().getValueAsDouble() - Constants.Score.PivotMax) * 360 + 86.1) % 360;
+  double deg = (ScoreEncoder.getPosition().getValueAsDouble() - Constants.Score.PivotMax) * 360 + 57;
+  return MathUtil.inputModulus(deg, -90, 270);
     }
   
     public double getCarrotDistance() {

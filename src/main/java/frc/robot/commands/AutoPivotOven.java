@@ -27,7 +27,7 @@ public class AutoPivotOven extends Command {
   @Override
   public void initialize() {
     if (brake){
-      score.deployBrake();
+     score.deployBrake();
     }
   }
 

@@ -14,10 +14,13 @@ import frc.robot.commands.ExampleCommand;
 import frc.robot.commands.ManualDeplolyWithinReason;
 import frc.robot.commands.ManualDeploy;
 import frc.robot.commands.ManualPivot;
+import frc.robot.commands.ManualReverse;
 import frc.robot.commands.RunIntake;
+import frc.robot.commands.RunOuttake;
 import frc.robot.commands.RunScore;
 import frc.robot.generated.TunerConstants;
 import frc.robot.subsystems.CommandSwerveDrivetrain;
+import frc.robot.subsystems.Elevator;
 import frc.robot.subsystems.ExampleSubsystem;
 import frc.robot.subsystems.Intake;
 import frc.robot.subsystems.Score;
@@ -26,11 +29,14 @@ import frc.robot.Telemetry;
 import com.ctre.phoenix6.swerve.SwerveModule.DriveRequestType;
 import com.ctre.phoenix6.swerve.SwerveRequest;
 
+import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
+import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import edu.wpi.first.wpilibj2.command.button.RobotModeTriggers;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
+import edu.wpi.first.wpilibj2.command.Commands;
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
@@ -43,6 +49,7 @@ public class RobotContainer {
   private Score score;
   private Intake intake;
   private Field2d field;
+  private Elevator elevator;
     
     private static final Field2d field2d = new Field2d();
     private final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain(field);
@@ -61,20 +68,33 @@ public class RobotContainer {
 
   private final CommandXboxController Player1 = new CommandXboxController(0);
   private final CommandXboxController Player2 = new CommandXboxController(1);
-
+  private final GenericHID Player3 = new GenericHID(2);
 
   // Replace with CommandPS4Controller or CommandJoystick if needed
   private final CommandXboxController m_driverController =
       new CommandXboxController(OperatorConstants.kDriverControllerPort);
 
+    public int BottonOneArcade = 12;
+    public int BottonTenArcade = 5;
+    public int BottonThreeArcade = 4;
+    public int BottonTwoArcade = 11;
+    public int BottonSelectArcade =10;
+    public int BottonFiveArcade = 9;
+    public int BottonEightArcade = 6;
+    public int BottonNineArcade = 7;
+    public int BottonSixArcade = 8;
+    public int BottonHumanArcade = 3;
+    public int BottonFourArcade = 2;
+    public int BottonSevenArcade = 1;
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
     // Configure the trigger bindings
     intake = new Intake();
     score = new Score();
+    elevator = new Elevator();
 
-    configureBindings();
-  }
+    configureBindings();}
+
 public double getLeftY()
     {
         double player1 = Player1.getLeftY();
@@ -142,6 +162,19 @@ public double getLeftY()
 
  private void configureBindings() {
 
+    JoystickButton BottonOne = new JoystickButton(Player3, BottonOneArcade);
+    JoystickButton BottonTwo = new JoystickButton(Player3, BottonTwoArcade);
+    JoystickButton BottonThree = new JoystickButton(Player3, BottonThreeArcade);
+    JoystickButton BottonFour = new JoystickButton(Player3, BottonFourArcade);
+    JoystickButton BottonFive = new JoystickButton(Player3, BottonFiveArcade);
+    JoystickButton BottonSix = new JoystickButton(Player3, BottonSixArcade);
+    JoystickButton BottonSeven = new JoystickButton(Player3, BottonSevenArcade);
+    JoystickButton BottonEight = new JoystickButton(Player3, BottonEightArcade);
+    JoystickButton BottonNine = new JoystickButton(Player3, BottonNineArcade);
+    JoystickButton BottonTen = new JoystickButton(Player3, BottonTenArcade);
+    JoystickButton BottonSelect = new JoystickButton(Player3, BottonSelectArcade);
+    JoystickButton BottonHuman = new JoystickButton(Player3, BottonHumanArcade);
+
     configureDrivetrain();
  drivetrain.setDefaultCommand(
             // Drivetrain will execute this command periodically
@@ -164,20 +197,56 @@ public double getLeftY()
 
 
     Player1.x().whileTrue(new RunIntake(intake));
+    Player1.leftTrigger().whileTrue(new RunOuttake(intake));
     Player1.rightTrigger().whileTrue(new RunScore(score));
-    Player1.y().whileTrue(new AutoPivotFeed(score, Constants.Score.ScoreSpeed));
+    Player1.y().whileTrue(startPosition());
     Player1.b().whileTrue(new ManualDeplolyWithinReason(intake, Constants.Intake.DeploySpeed));
     Player1.a().whileTrue(new ManualDeploy(intake, Constants.Intake.DeploySpeed));
     Player1.povUp().whileTrue(new ManualDeploy(intake, -Constants.Intake.DeploySpeed));
     Player1.povLeft().whileTrue(new ManualPivot(score, Constants.Score.PivotSpeed));
+    Player1.povRight().whileTrue(new ManualReverse(score, -Constants.Score.PivotSpeed));
+    Player1.povDown().whileTrue( middlePosition());
+    Player1.leftBumper().whileTrue(new AutoPivotStart(score, -Constants.Score.PivotSpeed));
+    Player1.rightBumper().whileTrue(new AutoPivotStart(score, Constants.Score.PivotSpeed));
 
     Player2.a().whileTrue(new AutoPivotFeed(score, Constants.Score.PivotSpeed));
     Player2.b().whileTrue(new AutoPivotHigh(score, Constants.Score.PivotSpeed));
     Player2.x().whileTrue(new AutoPivotOven(score, Constants.Score.PivotSpeed));
     Player2.y().whileTrue(new AutoPivotStart(score, Constants.Score.PivotSpeed));
 
+
+    BottonOne.onTrue(new AutoPivotFeed(score, Constants.Score.PivotSpeed));
+    BottonTwo.onTrue(new AutoPivotHigh(score, Constants.Score.PivotSpeed));
+    BottonThree.onTrue(new AutoPivotOven(score, Constants.Score.PivotSpeed));
+    BottonFour.whileTrue(new ManualPivot(score,Constants.Score.PivotSpeed));
+    BottonFive.whileTrue(new ManualPivot(score,-Constants.Score.PivotSpeed));
+    //BottonSix elevator up
+    //BottonSeven elevator down
+    BottonEight.onTrue(new ManualDeplolyWithinReason(intake, -Constants.Intake.AutoDeploySpeed));
+    BottonNine.whileTrue(new ManualDeploy(intake, Constants.Intake.DeploySpeed));
+    BottonTen.whileTrue(new ManualDeploy(intake, -Constants.Intake.DeploySpeed));
+    // BottonSelect.onTrue(new AutoPivotStart(score, Constants.Score.PivotSpeed));
+    BottonSelect.onTrue(startPosition());
+    BottonHuman.onTrue(new ManualDeplolyWithinReason(intake, -Constants.Intake.AutoDeploySpeed));
+
+
   }
 
+
+
+  private Command startPosition(){
+    return Commands.parallel(
+      new AutoPivotStart(score, Constants.Score.PivotSpeed),
+      elevator.goToSetpoint(() -> Elevator.Setpoint.start)
+    );
+  }
+  private Command middlePosition(){
+    return Commands.parallel(
+      score.run(()-> score.holdAt(Constants.Score.PivotMiddleDeg))
+        .finallyDo(() -> score.stoppivot()),
+      elevator.goToSetpoint(()-> Elevator.Setpoint.Middle)
+    );
+  }
   /**
    * Use this to pass the autonomous command to the main {@link Robot} class.
    *

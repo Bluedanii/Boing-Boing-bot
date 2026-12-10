@@ -14,7 +14,7 @@ public class RunScore extends Command {
   /** Creates a new RunScore. */
   public RunScore(Score score) {
     this.score = score;
-    addRequirements(score);
+    //addRequirements(score);
     // Use addRequirements() here to declare subsystem dependencies.
   }
 

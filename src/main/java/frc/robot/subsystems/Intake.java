@@ -87,11 +87,11 @@ public void stopWheels() {
   double currentAngle = getAngleEncoder();
 
   // Safety Check: If we are at/past the minimum limit and trying to move lower (negative speed)
-  if (currentAngle <= Constants.Intake.DEPLOY_MIN && speed > 0) {
+  if (currentAngle <= Constants.Intake.DEPLOY_MIN && speed < 0) {
     stopDeploy();
   }
   // Safety Check: If we are at/past the maximum limit and trying to move higher (positive speed)
-  else if (currentAngle >= Constants.Intake.PRETTYDEPLOY_MAX && speed < 0) {
+  else if (currentAngle >= Constants.Intake.PRETTYDEPLOY_MAX && speed > 0) {
     stopDeploy();
   } 
   else {
@@ -145,7 +145,7 @@ public void midDeploy (double speed){
   }
     */
 public double getAngleEncoder() {
-    return ((PivotEncoder.getPosition().getValueAsDouble() - Constants.Intake.DEPLOY_MAX) * 360 + 86.1) % 360;
+    return ((PivotEncoder.getPosition().getValueAsDouble() - Constants.Intake.DEPLOY_MAX) * -360 -34.8) % 360;
     
     }
     
