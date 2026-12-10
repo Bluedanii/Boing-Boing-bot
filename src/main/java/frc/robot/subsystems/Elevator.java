@@ -23,7 +23,7 @@ import com.ctre.phoenix6.signals.ReverseLimitSourceValue;
 import com.ctre.phoenix6.signals.ReverseLimitTypeValue;
 import com.ctre.phoenix6.sim.ChassisReference;
 import com.ctre.phoenix6.sim.TalonFXSimState;
-import com.ctre.phoenix6.sim.InvertedValue;
+import com.ctre.phoenix6.signals.InvertedValue;
 
 import edu.wpi.first.math.system.plant.DCMotor;
 import edu.wpi.first.units.measure.*;
@@ -163,7 +163,7 @@ public class Elevator extends SubsystemBase {
             leaderInitialConfigs.MotionMagic.clone()
                 .withMotionMagicCruiseVelocity(RotationsPerSecond.of(3))
                 .withMotionMagicAcceleration(RotationsPerSecondPerSecond.of(15))
-        )
+        );
     // private final TalonFXConfiguration motor_id_22Configs = leaderInitialConfigs.clone()
     //     .withMotorOutput(
     //         leaderInitialConfigs.MotorOutput.clone()

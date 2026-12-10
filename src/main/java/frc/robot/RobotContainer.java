@@ -199,13 +199,13 @@ public double getLeftY()
     Player1.x().whileTrue(new RunIntake(intake));
     Player1.leftTrigger().whileTrue(new RunOuttake(intake));
     Player1.rightTrigger().whileTrue(new RunScore(score));
-    Player1.y().whileTrue(new AutoPivotFeed(score, Constants.Score.ScoreSpeed));
+    Player1.y().whileTrue(startPosition());
     Player1.b().whileTrue(new ManualDeplolyWithinReason(intake, Constants.Intake.DeploySpeed));
     Player1.a().whileTrue(new ManualDeploy(intake, Constants.Intake.DeploySpeed));
     Player1.povUp().whileTrue(new ManualDeploy(intake, -Constants.Intake.DeploySpeed));
     Player1.povLeft().whileTrue(new ManualPivot(score, Constants.Score.PivotSpeed));
     Player1.povRight().whileTrue(new ManualReverse(score, -Constants.Score.PivotSpeed));
-    Player1.povDown().whileTrue(new AutoPivotOven(score, Constants.Score.PivotSpeed));
+    Player1.povDown().whileTrue( middlePosition());
     Player1.leftBumper().whileTrue(new AutoPivotStart(score, -Constants.Score.PivotSpeed));
     Player1.rightBumper().whileTrue(new AutoPivotStart(score, Constants.Score.PivotSpeed));
 
@@ -241,7 +241,11 @@ public double getLeftY()
     );
   }
   private Command middlePosition(){
-    
+    return Commands.parallel(
+      score.run(()-> score.holdAt(Constants.Score.PivotMiddleDeg))
+        .finallyDo(() -> score.stoppivot()),
+      elevator.goToSetpoint(()-> Elevator.Setpoint.Middle)
+    );
   }
   /**
    * Use this to pass the autonomous command to the main {@link Robot} class.
