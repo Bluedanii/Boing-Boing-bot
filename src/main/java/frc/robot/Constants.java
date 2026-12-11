@@ -72,7 +72,7 @@ public final class Constants {
 
     public static final double DEPLOY_MIN = 2.0;
     public static final double DEPLOY_MAX = 0.1;
-    public static final double PRETTYDEPLOY_MAX = 5.0;
+    public static final double PRETTYDEPLOY_MAX = 30.0;
     public static final double PRETTYDEPLOY_MID = 55.0;
     public static final double BALL_POSITION = 4;
 

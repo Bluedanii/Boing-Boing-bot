@@ -213,7 +213,10 @@ public double getLeftY()
     //Player1.leftTrigger().whileTrue(new RunOuttake(intake)); //Intake
    // Player1.rightTrigger().whileTrue(new RunScore(score));
     //Player1.y().onTrue(Commands.runOnce(() -> toggleStart()));
-    //Player1.b().whileTrue(new ManualDeplolyWithinReason(intake, Constants.Intake.DeploySpeed));
+    Player1.b().whileTrue(Commands.parallel(
+      new ManualDeplolyWithinReason(intake, Constants.Intake.DeploySpeed),
+      Commands.startEnd(() -> intake.outtake(), () -> intake.stopWheels())
+    ));
     //Player1.povDown().whileTrue(new ManualDeploy(intake, Constants.Intake.DeploySpeed));
     //Player1.y().whileTrue(new ManualDeploy(intake, -Constants.Intake.DeploySpeed));
     //Player1.a().whileTrue(new ManualPivot(score, Constants.Score.PivotSpeed));
