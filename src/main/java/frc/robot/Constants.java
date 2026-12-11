@@ -91,7 +91,9 @@ public static class Score{
   public static final double PivotStartMin = 0.0;
   public static final double PrettyPivotStartMax = 30.0;
   public static final double PivotSpeed = 0.15;
-  public static final double PivotKG = 1.0;
+  // public static final double PivotKG = 1.0;
+  public static final double PivotKG = 0;
+
   public static final double PivotLevelDeg = 0.0;
   public static final double PivotKD = 0.0;
   public static final double PivotKP = 0.2;
