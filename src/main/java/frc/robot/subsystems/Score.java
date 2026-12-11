@@ -86,7 +86,7 @@ public void holdAt(double targetDeg){
   double gravityVolts = Constants.Score.PivotKG
     * Math.cos(Math.toRadians(angle - Constants.Score.PivotLevelDeg));
   double pidVolts = pivotPid.calculate(angle, targetDeg);
-  double volts = MathUtil.clamp(pidVolts + gravityVolts, -2.0, 2.0);
+  double volts = MathUtil.clamp(pidVolts + gravityVolts, -2.0, 2.5);
   if (angle >= 80 && volts > 0) volts = 0;
   PivotMotor.setControl(m_voltageOut.withOutput(-volts));
 }

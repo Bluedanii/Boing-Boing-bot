@@ -38,6 +38,7 @@ import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import edu.wpi.first.wpilibj2.command.button.RobotModeTriggers;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import edu.wpi.first.wpilibj2.command.Commands;
+import edu.wpi.first.wpilibj2.command.CommandScheduler;
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
@@ -51,6 +52,7 @@ public class RobotContainer {
   private Intake intake;
   private Field2d field;
   private Elevator elevator;
+  private boolean inStart = false;
     
     private static final Field2d field2d = new Field2d();
     private final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain(field);
@@ -201,7 +203,7 @@ public double getLeftY()
     //Player1.x().whileTrue(maxPosition());
     Player1.leftTrigger().whileTrue(new RunOuttake(intake));
     Player1.rightTrigger().whileTrue(new RunScore(score));
-    Player1.y().onTrue(startPosition());
+    Player1.y().onTrue(Commands.runOnce(() -> toggleStart()));
     Player1.b().whileTrue(new ManualDeplolyWithinReason(intake, Constants.Intake.DeploySpeed));
     Player1.a().whileTrue(new ManualDeploy(intake, Constants.Intake.DeploySpeed));
     Player1.povUp().whileTrue(new ManualDeploy(intake, -Constants.Intake.DeploySpeed));
@@ -257,6 +259,19 @@ public double getLeftY()
         .finallyDo(() -> score.stoppivot()),
       elevator.goToSetpoint(()-> Elevator.Setpoint.Top)
     );
+  }
+  private Command stowPosition(){
+    return score.run(() -> score.holdAt(Constants.Score.PivotMiddleDeg))
+      .finallyDo(() -> score.stoppivot());
+  }
+
+  private void toggleStart(){
+    inStart = !inStart;
+    if (inStart) {
+      CommandScheduler.getInstance().schedule(startPosition());
+    } else {
+      CommandScheduler.getInstance().schedule(stowPosition());
+    }
   }
   /**
    * Use this to pass the autonomous command to the main {@link Robot} class.
