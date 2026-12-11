@@ -242,7 +242,7 @@ public double getLeftY()
     return Commands.parallel(
       new AutoPivotStart(score, Constants.Score.PivotSpeed),
       elevator.goToSetpoint(() -> Elevator.Setpoint.start),
-      new RunOuttake(intake)
+      Commands.startEnd(() -> score.score(), () -> score.stopscore())
     );
   }
   private Command middlePosition(){
@@ -262,6 +262,8 @@ public double getLeftY()
   }
   private Command stowPosition(){
     return score.run(() -> score.holdAt(Constants.Score.PivotMiddleDeg))
+      .until(() -> Math.abs(score.getAngleEncoder() - Constants.Score.PivotMiddleDeg) < 2)
+      .withTimeout(3)
       .finallyDo(() -> score.stoppivot());
   }
 
