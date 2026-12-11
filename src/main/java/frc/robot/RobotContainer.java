@@ -197,26 +197,42 @@ public double getLeftY()
     m_driverController.b().whileTrue(m_exampleSubsystem.exampleMethodCommand());
 
     Player1.start().onTrue(drivetrain.runOnce(() -> drivetrain.seedFieldCentric()));
+    Player1.x().onTrue(Commands.runOnce(() -> stowPosition()));//reset the pos you drive in
+    Player1.leftTrigger().whileTrue(new RunOuttake(intake)); //Intake
+    Player1.rightTrigger().whileTrue(new RunScore(score)); //shoots caroots
+    Player1.y().whileTrue(new ManualDeploy(intake, -Constants.Intake.DeploySpeed));// moves the intake down manualy
+    Player1.a().whileTrue(new ManualPivot(score, Constants.Score.PivotSpeed)); //Moves Score down manualy
+    Player1.rightBumper().whileTrue(new ManualReverse(score, -Constants.Score.PivotSpeed));//eat caroot
+    Player1.povDown().whileTrue(new ManualDeploy(intake, Constants.Intake.DeploySpeed));// manualy moves intake up
+    Player1.rightBumper().whileTrue(new ManualReverse(score, -Constants.Score.PivotSpeed));//Manualyu moves Score up
 
 
-    Player1.x().whileTrue(new RunIntake(intake));
+    //Player1.x().whileTrue(new RunIntake(intake));
+    //Player1.x().onTrue(Commands.runOnce(() -> stowPosition()));
     //Player1.x().whileTrue(maxPosition());
-    Player1.leftTrigger().whileTrue(new RunOuttake(intake));
-    Player1.rightTrigger().whileTrue(new RunScore(score));
-    Player1.y().onTrue(Commands.runOnce(() -> toggleStart()));
-    Player1.b().whileTrue(new ManualDeplolyWithinReason(intake, Constants.Intake.DeploySpeed));
-    Player1.a().whileTrue(new ManualDeploy(intake, Constants.Intake.DeploySpeed));
-    Player1.povUp().whileTrue(new ManualDeploy(intake, -Constants.Intake.DeploySpeed));
-    Player1.povLeft().whileTrue(new ManualPivot(score, Constants.Score.PivotSpeed));
-    Player1.povRight().whileTrue(new ManualReverse(score, -Constants.Score.PivotSpeed));
-    Player1.povDown().whileTrue( middlePosition());
-    Player1.leftBumper().whileTrue(new ReverseScore(score));
-    Player1.rightBumper().whileTrue(new AutoPivotStart(score, Constants.Score.PivotSpeed));
+    //Player1.leftTrigger().whileTrue(new RunOuttake(intake)); //Intake
+   // Player1.rightTrigger().whileTrue(new RunScore(score));
+    //Player1.y().onTrue(Commands.runOnce(() -> toggleStart()));
+    //Player1.b().whileTrue(new ManualDeplolyWithinReason(intake, Constants.Intake.DeploySpeed));
+    //Player1.povDown().whileTrue(new ManualDeploy(intake, Constants.Intake.DeploySpeed));
+    //Player1.y().whileTrue(new ManualDeploy(intake, -Constants.Intake.DeploySpeed));
+    //Player1.a().whileTrue(new ManualPivot(score, Constants.Score.PivotSpeed));
+    //Player1.rightBumper().whileTrue(new ManualReverse(score, -Constants.Score.PivotSpeed));
+   // Player1.povDown().whileTrue( middlePosition());
+    //Player1.left().whileTrue(new ReverseScore(score));
+    //Player1.rightBumper().whileTrue(new AutoPivotStart(score, Constants.Score.PivotSpeed));
 
-    Player2.a().whileTrue(new AutoPivotFeed(score, Constants.Score.PivotSpeed));
-    Player2.b().whileTrue(new AutoPivotHigh(score, Constants.Score.PivotSpeed));
-    Player2.x().whileTrue(new AutoPivotOven(score, Constants.Score.PivotSpeed));
-    Player2.y().whileTrue(new AutoPivotStart(score, Constants.Score.PivotSpeed));
+    Player2.a().onTrue(Commands.runOnce(() -> toggleStart()));
+    Player2.b().whileTrue(maxPosition());//level 3;
+    Player2.x().whileTrue( middlePosition());// level 2;
+    Player2.povUp().onTrue(stowPosition());// only use if told 
+    Player2.leftBumper().whileTrue(new ManualDeploy(intake, -Constants.Intake.DeploySpeed));// moves the intake down manualy
+    Player2.povRight().whileTrue(new ManualPivot(score, Constants.Score.PivotSpeed)); //Moves Score down manualy
+    Player2.leftTrigger().whileTrue(new ManualReverse(score, -Constants.Score.PivotSpeed));//eat caroot
+    Player2.rightBumper().whileTrue(new ManualDeploy(intake, Constants.Intake.DeploySpeed));// manualy moves intake up
+    Player2.povLeft().whileTrue(new ManualReverse(score, -Constants.Score.PivotSpeed));//Manualyu moves Score up
+
+
 
 
     BottonOne.onTrue(new AutoPivotFeed(score, Constants.Score.PivotSpeed));
