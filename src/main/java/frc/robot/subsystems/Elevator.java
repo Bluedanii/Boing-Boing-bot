@@ -42,8 +42,8 @@ public class Elevator extends SubsystemBase {
     public enum Setpoint {
         Zero(Inches.of(0)),
         start(Inches.of(1)),
-        Middle(Inches.of(6)),
-        Top(Inches.of(10));
+        Middle(Inches.of(16)),
+        Top(Inches.of( 32));
 
         /** The position target of the setpoint in angular units. */
         public final Angle target;
@@ -139,7 +139,7 @@ public class Elevator extends SubsystemBase {
                 .withKS(0.2)
                 .withKV(3.24)
                 .withKA(0)
-                .withKG(3)
+                .withKG(.25)
                 .withGravityType(GravityTypeValue.Elevator_Static)
         )
         .withFeedback(
@@ -227,7 +227,7 @@ public class Elevator extends SubsystemBase {
                 .withKS(0.2)
                 .withKV(3.24)
                 .withKA(0)
-                .withKG(3)
+                .withKG(.25)
                 .withGravityType(GravityTypeValue.Elevator_Static)
         )
         .withFeedback(
@@ -385,6 +385,10 @@ public class Elevator extends SubsystemBase {
         motor_id_23Mech2d.setLength(
             motor_id_23Position.getValueAsDouble() * kDrumRadius.in(Meters) * 2 * Math.PI
         );
+        double inchesPerRot = 2 * Math.PI * kDrumRadius.in(Inches);
+        SmartDashboard.putNumber("Elevator 22??????" , motor_id_22Position.getValueAsDouble() * inchesPerRot);
+        SmartDashboard.putNumber("Elevator 23??????" , motor_id_23Position.getValueAsDouble() * inchesPerRot);
+
     }
 
     private void startSimThread() {

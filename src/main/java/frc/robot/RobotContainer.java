@@ -15,6 +15,7 @@ import frc.robot.commands.ManualDeplolyWithinReason;
 import frc.robot.commands.ManualDeploy;
 import frc.robot.commands.ManualPivot;
 import frc.robot.commands.ManualReverse;
+import frc.robot.commands.ReverseScore;
 import frc.robot.commands.RunIntake;
 import frc.robot.commands.RunOuttake;
 import frc.robot.commands.RunScore;
@@ -197,16 +198,17 @@ public double getLeftY()
 
 
     Player1.x().whileTrue(new RunIntake(intake));
+    //Player1.x().whileTrue(maxPosition());
     Player1.leftTrigger().whileTrue(new RunOuttake(intake));
     Player1.rightTrigger().whileTrue(new RunScore(score));
-    Player1.y().whileTrue(startPosition());
+    Player1.y().onTrue(startPosition());
     Player1.b().whileTrue(new ManualDeplolyWithinReason(intake, Constants.Intake.DeploySpeed));
     Player1.a().whileTrue(new ManualDeploy(intake, Constants.Intake.DeploySpeed));
     Player1.povUp().whileTrue(new ManualDeploy(intake, -Constants.Intake.DeploySpeed));
     Player1.povLeft().whileTrue(new ManualPivot(score, Constants.Score.PivotSpeed));
     Player1.povRight().whileTrue(new ManualReverse(score, -Constants.Score.PivotSpeed));
     Player1.povDown().whileTrue( middlePosition());
-    Player1.leftBumper().whileTrue(new AutoPivotStart(score, -Constants.Score.PivotSpeed));
+    Player1.leftBumper().whileTrue(new ReverseScore(score));
     Player1.rightBumper().whileTrue(new AutoPivotStart(score, Constants.Score.PivotSpeed));
 
     Player2.a().whileTrue(new AutoPivotFeed(score, Constants.Score.PivotSpeed));
@@ -226,7 +228,7 @@ public double getLeftY()
     BottonNine.whileTrue(new ManualDeploy(intake, Constants.Intake.DeploySpeed));
     BottonTen.whileTrue(new ManualDeploy(intake, -Constants.Intake.DeploySpeed));
     // BottonSelect.onTrue(new AutoPivotStart(score, Constants.Score.PivotSpeed));
-    BottonSelect.onTrue(startPosition());
+    //BottonSelect.onTrue(startPosition());
     BottonHuman.onTrue(new ManualDeplolyWithinReason(intake, -Constants.Intake.AutoDeploySpeed));
 
 
@@ -237,7 +239,8 @@ public double getLeftY()
   private Command startPosition(){
     return Commands.parallel(
       new AutoPivotStart(score, Constants.Score.PivotSpeed),
-      elevator.goToSetpoint(() -> Elevator.Setpoint.start)
+      elevator.goToSetpoint(() -> Elevator.Setpoint.start),
+      new RunOuttake(intake)
     );
   }
   private Command middlePosition(){
@@ -245,6 +248,14 @@ public double getLeftY()
       score.run(()-> score.holdAt(Constants.Score.PivotMiddleDeg))
         .finallyDo(() -> score.stoppivot()),
       elevator.goToSetpoint(()-> Elevator.Setpoint.Middle)
+    );
+  }
+
+  private Command maxPosition(){
+    return Commands.parallel(
+      score.run(()-> score.holdAt(Constants.Score.PivotMiddleDeg))
+        .finallyDo(() -> score.stoppivot()),
+      elevator.goToSetpoint(()-> Elevator.Setpoint.Top)
     );
   }
   /**
