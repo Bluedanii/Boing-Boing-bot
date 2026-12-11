@@ -33,8 +33,9 @@ public class Score extends SubsystemBase {
   private final StatusSignal<edu.wpi.first.units.measure.Angle> m_ScorePosition;
   private final VoltageOut m_voltageOut = new VoltageOut(.5);
   
+
   private final PIDController pivotPid =
-  new PIDController(Constants.Score.PivotKP, 0, Constants.Score.PivotKD);
+  new PIDController(Constants.Score.PivotKP, Constants.Score.PivotKI, Constants.Score.PivotKD);
 
 
 
