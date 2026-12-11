@@ -59,6 +59,9 @@ public class Score extends SubsystemBase {
 
 
     m_ScorePosition = PivotMotor.getPosition();
+
+    pivotPid.setIZone(10);
+    pivotPid.setIntegratorRange(-3.5, 0.1);
   }
 
 public void score(){
