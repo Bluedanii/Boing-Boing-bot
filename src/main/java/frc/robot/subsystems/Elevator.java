@@ -42,6 +42,7 @@ public class Elevator extends SubsystemBase {
     public enum Setpoint {
         Zero(Inches.of(0)),
         start(Inches.of(1)),
+        First(Inches.of(6)),
         Middle(Inches.of(16)),
         Top(Inches.of( 32));
 

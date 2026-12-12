@@ -243,7 +243,7 @@ public double getLeftY()
     Player1.x().onTrue(stowPosition());//reset the pos you drive in
     Player1.b().whileTrue(new RunOuttake(intake)); //Intake
     Player1.rightTrigger().whileTrue(new ReverseScore(score));//shoot
-    Player1.y().whileTrue(new ManualDeploy(intake, -Constants.Intake.DeploySpeed));// moves the intake down manualy
+    Player1.y().whileTrue(new ManualDeploy(intake, -.3));// moves the intake down manualy
     Player1.a().whileTrue(new ManualPivot(score, Constants.Score.PivotSpeed)); //Moves Score down manualy
     Player1.rightBumper().whileTrue(new ManualReverse(score, -Constants.Score.PivotSpeed));//eat caroot
     Player1.povDown().whileTrue(new ManualDeploy(intake, Constants.Intake.DeploySpeed));// manualy moves intake up
@@ -251,6 +251,8 @@ public double getLeftY()
 
     Player2.a().onTrue(Commands.runOnce(() -> toggleStart()));
     Player2.y().onTrue(ovenPosition());
+
+    Player2.b().onTrue(firstPosition());//level 1;
     //Player2.b().whileTrue(maxPosition());//level 3;
     Player2.x().whileTrue( middlePosition());// level 2;
     Player2.povUp().onTrue(stowPosition());// only use if told 
@@ -276,6 +278,8 @@ public double getLeftY()
    // Player1.povDown().whileTrue( middlePosition());
     //Player1.left().whileTrue(new ReverseScore(score));
     //Player1.rightBumper().whileTrue(new AutoPivotStart(score, Constants.Score.PivotSpeed));
+   // Player1.y().whileTrue(new ManualDeploy(intake, -Constants.Intake.DeploySpeed));// moves the intake down manualy
+
 
     Player2.a().onTrue(Commands.runOnce(() -> toggleStart()));
     //Player2.b().whileTrue(maxPosition());//level 3;
@@ -323,6 +327,9 @@ private Command pivotThenElevator(double pivotDeg, Elevator.Setpoint elevatorTar
       pivotThenElevator(Constants.Score.PivotStartMin, Elevator.Setpoint.start),
       Commands.startEnd(() -> score.score(), () -> score.stopscore())
     );
+  }
+    private Command firstPosition(){
+    return pivotThenElevator(Constants.Score.PivotMiddleDeg, Elevator.Setpoint.First);
   }
   private Command middlePosition(){
     return pivotThenElevator(Constants.Score.PivotMiddleDeg, Elevator.Setpoint.Middle);
