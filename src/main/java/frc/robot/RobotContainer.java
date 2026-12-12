@@ -223,7 +223,10 @@ public double getLeftY()
     // Schedule `exampleMethodCommand` when the Xbox controller's B button is pressed,
     // cancelling on release.
     m_driverController.b().whileTrue(m_exampleSubsystem.exampleMethodCommand());
-
+    Player1.b().whileTrue(Commands.parallel(
+      new ManualDeplolyWithinReason(intake, Constants.Intake.DeploySpeed),
+      Commands.startEnd(() -> intake.outtake(), () -> intake.stopWheels())
+    ));
     Player1.start().onTrue(drivetrain.runOnce(() -> drivetrain.seedFieldCentric()));
     Player1.x().onTrue(Commands.runOnce(() -> stowPosition()));//reset the pos you drive in
     Player1.leftTrigger().whileTrue(new RunOuttake(intake)); //Intake
@@ -234,14 +237,23 @@ public double getLeftY()
     Player1.povDown().whileTrue(new ManualDeploy(intake, Constants.Intake.DeploySpeed));// manualy moves intake up
     Player1.rightBumper().whileTrue(new ManualReverse(score, -Constants.Score.PivotSpeed));//Manualyu moves Score up
 
-
+    Player2.a().onTrue(Commands.runOnce(() -> toggleStart()));
+    Player2.y().onTrue(ovenPosition());
+    //Player2.b().whileTrue(maxPosition());//level 3;
+    Player2.x().whileTrue( middlePosition());// level 2;
+    Player2.povUp().onTrue(stowPosition());// only use if told 
+    Player2.leftBumper().whileTrue(new ManualDeploy(intake, -Constants.Intake.DeploySpeed));// moves the intake down manualy
+    Player2.povRight().whileTrue(new ManualPivot(score, Constants.Score.PivotSpeed)); //Moves Score down manualy
+    Player2.leftTrigger().whileTrue(new ManualReverse(score, -Constants.Score.PivotSpeed));//eat caroot
+    Player2.rightBumper().whileTrue(new ManualDeploy(intake, Constants.Intake.DeploySpeed));// manualy moves intake up
+    Player2.povLeft().whileTrue(new ManualReverse(score, -Constants.Score.PivotSpeed));//Manualyu moves Score up
     //Player1.x().whileTrue(new RunIntake(intake));
     //Player1.x().onTrue(Commands.runOnce(() -> stowPosition()));
     //Player1.x().whileTrue(maxPosition());
     //Player1.leftTrigger().whileTrue(new RunOuttake(intake)); //Intake
    // Player1.rightTrigger().whileTrue(new RunScore(score));
     //Player1.y().onTrue(Commands.runOnce(() -> toggleStart()));
-    Player1.b().whileTrue(Commands.parallel(
+   /*  Player1.b().whileTrue(Commands.parallel(
       new ManualDeplolyWithinReason(intake, Constants.Intake.DeploySpeed),
       Commands.startEnd(() -> intake.outtake(), () -> intake.stopWheels())
     ));
@@ -262,7 +274,7 @@ public double getLeftY()
     Player2.leftTrigger().whileTrue(new ManualReverse(score, -Constants.Score.PivotSpeed));//eat caroot
     Player2.rightBumper().whileTrue(new ManualDeploy(intake, Constants.Intake.DeploySpeed));// manualy moves intake up
     Player2.povLeft().whileTrue(new ManualReverse(score, -Constants.Score.PivotSpeed));//Manualyu moves Score up
-
+*/
 
 
 
@@ -316,10 +328,11 @@ private Command pivotThenElevator(double pivotDeg, Elevator.Setpoint elevatorTar
   }
   private Command ovenPosition(){
     return Commands.sequence(
-      int
-    )
+      new MidDeploy(intake, Constants.Intake.DeploySpeed)
+      .until(() -> intake.getAngleEncoder() >= Constants.Intake.PRETTYDEPLOY_MID),
+      pivotThenElevator(Constants.Score.PrettyPivotOvenMax, Elevator.Setpoint.start)
+    );
       
-  
   }
 
 
