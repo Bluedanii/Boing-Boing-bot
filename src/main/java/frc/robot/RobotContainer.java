@@ -199,7 +199,7 @@ public double getLeftY()
     Player1.start().onTrue(drivetrain.runOnce(() -> drivetrain.seedFieldCentric()));
     Player1.x().onTrue(Commands.runOnce(() -> stowPosition()));//reset the pos you drive in
     Player1.leftTrigger().whileTrue(new RunOuttake(intake)); //Intake
-    Player1.rightTrigger().whileTrue(new RunScore(score)); //shoots caroots
+    Player1.rightTrigger().whileTrue(new ReverseScore(score));//shoot
     Player1.y().whileTrue(new ManualDeploy(intake, -Constants.Intake.DeploySpeed));// moves the intake down manualy
     Player1.a().whileTrue(new ManualPivot(score, Constants.Score.PivotSpeed)); //Moves Score down manualy
     Player1.rightBumper().whileTrue(new ManualReverse(score, -Constants.Score.PivotSpeed));//eat caroot
@@ -255,29 +255,30 @@ public double getLeftY()
 
   }
 
-
+private Command pivotThenElevator(double pivotDeg, Elevator.Setpoint elevatorTarget){
+  Trigger pivotSettled = new Trigger(
+    () -> Math.abs(score.getAngleEncoder() - pivotDeg) < 3).debounce(0.3);
+  return Commands.parallel(
+    score.run(() -> score.holdAt(pivotDeg)).finallyDo(() -> score.stoppivot()),
+    Commands.waitUntil(pivotSettled)
+    .andThen(elevator.goToSetpoint(() -> elevatorTarget))
+  );
+  
+}
 
   private Command startPosition(){
     return Commands.parallel(
-      new AutoPivotStart(score, Constants.Score.PivotSpeed),
-      elevator.goToSetpoint(() -> Elevator.Setpoint.start),
+      pivotThenElevator(Constants.Score.PivotStartMin, Elevator.Setpoint.start),
       Commands.startEnd(() -> score.score(), () -> score.stopscore())
     );
   }
   private Command middlePosition(){
-    return Commands.parallel(
-      score.run(()-> score.holdAt(Constants.Score.PivotMiddleDeg))
-        .finallyDo(() -> score.stoppivot()),
-      elevator.goToSetpoint(()-> Elevator.Setpoint.Middle)
-    );
+    return pivotThenElevator(Constants.Score.PivotMiddleDeg, Elevator.Setpoint.Middle);
   }
 
   private Command maxPosition(){
-    return Commands.parallel(
-      score.run(()-> score.holdAt(Constants.Score.PivotMiddleDeg))
-        .finallyDo(() -> score.stoppivot()),
-      elevator.goToSetpoint(()-> Elevator.Setpoint.Top)
-    );
+    return pivotThenElevator(Constants.Score.PivotMiddleDeg, Elevator.Setpoint.Top);
+
   }
   private Command stowPosition(){
     return score.run(() -> score.holdAt(Constants.Score.PivotMiddleDeg))

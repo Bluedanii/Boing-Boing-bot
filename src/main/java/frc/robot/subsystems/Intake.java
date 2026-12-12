@@ -4,6 +4,7 @@
 
 package frc.robot.subsystems;
 
+import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.Distance;
@@ -145,8 +146,8 @@ public void midDeploy (double speed){
   }
     */
 public double getAngleEncoder() {
-    return ((PivotEncoder.getPosition().getValueAsDouble() - Constants.Intake.DEPLOY_MAX) * -360 -34.8) % 360;
-    
+    double deg = (PivotEncoder.getPosition().getValueAsDouble() - Constants.Intake.DEPLOY_MAX) * -360 - 34.8;
+    return MathUtil.inputModulus(deg, -90, 270);
     }
     
   public double getIntakeCarrotDistance(){
