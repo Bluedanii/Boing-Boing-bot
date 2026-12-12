@@ -227,6 +227,7 @@ public double getLeftY()
                     .withRotationalRate(-(getRightX()) * MaxAngularRate) // Drive counterclockwise with negative X (left)
             )
         );
+        
     // Schedule `Examp
     // Schedule `ExampleCommand` when `exampleCondition` changes to `true`
     new Trigger(m_exampleSubsystem::exampleCondition)
@@ -234,8 +235,7 @@ public double getLeftY()
 
     // Schedule `exampleMethodCommand` when the Xbox controller's B button is pressed,
     // cancelling on release.
-    m_driverController.leftTrigger().whileTrue(m_exampleSubsystem.exampleMethodCommand());
-    Player1.b().whileTrue(Commands.parallel(
+    Player1.leftTrigger().whileTrue(Commands.parallel(
       new ManualDeplolyWithinReason(intake, Constants.Intake.DeploySpeed),
       Commands.startEnd(() -> intake.outtake(), () -> intake.stopWheels())
     ));
@@ -243,18 +243,21 @@ public double getLeftY()
     Player1.x().onTrue(stowPosition());//reset the pos you drive in
     Player1.b().whileTrue(new RunOuttake(intake)); //Intake
     Player1.rightTrigger().whileTrue(new ReverseScore(score));//shoot
-    Player1.y().whileTrue(new ManualDeploy(intake, -.3));// moves the intake down manualy
+    Player1.povDown().whileTrue(new ManualDeploy(intake, -.3));// moves the intake down manualy
     Player1.a().whileTrue(new ManualPivot(score, Constants.Score.PivotSpeed)); //Moves Score down manualy
     Player1.rightBumper().whileTrue(new ManualReverse(score, -Constants.Score.PivotSpeed));//eat caroot
-    Player1.povDown().whileTrue(new ManualDeploy(intake, Constants.Intake.DeploySpeed));// manualy moves intake up
+    Player1.povUp().whileTrue(new ManualDeploy(intake, Constants.Intake.DeploySpeed));// manualy moves intake up
     Player1.rightBumper().whileTrue(new ManualReverse(score, -Constants.Score.PivotSpeed));//Manualyu moves Score up
-
+    Player1.leftBumper().onTrue(maxPosition());
+    Player1.y().whileTrue(new RunIntake(intake));
+   
+   
     Player2.a().onTrue(Commands.runOnce(() -> toggleStart()));
     Player2.y().onTrue(ovenPosition());
 
     Player2.b().onTrue(firstPosition());//level 1;
     //Player2.b().whileTrue(maxPosition());//level 3;
-    Player2.x().whileTrue( middlePosition());// level 2;
+    Player2.x().onTrue( middlePosition());// level 2;
     Player2.povUp().onTrue(stowPosition());// only use if told 
     Player2.leftBumper().whileTrue(new ManualDeploy(intake, -Constants.Intake.DeploySpeed));// moves the intake down manualy
     Player2.povRight().whileTrue(new ManualPivot(score, Constants.Score.PivotSpeed)); //Moves Score down manualy

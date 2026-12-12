@@ -43,8 +43,8 @@ public class Elevator extends SubsystemBase {
         Zero(Inches.of(0)),
         start(Inches.of(1)),
         First(Inches.of(6)),
-        Middle(Inches.of(16)),
-        Top(Inches.of( 32));
+        Middle(Inches.of(19)),
+        Top(Inches.of( 28));
 
         /** The position target of the setpoint in angular units. */
         public final Angle target;

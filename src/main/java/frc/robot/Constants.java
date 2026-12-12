@@ -52,7 +52,7 @@ public final class Constants {
   {
    public static final double MAX_SPEED_MPS      = TunerConstants.kSpeedAt12Volts.in(MetersPerSecond);
    /** Max angular rate (rad/s) — 0.75 rotations/sec, matches teleop drive default command. */
-   public static final double MAX_ANGULAR_RATE_RPS = RotationsPerSecond.of(0.75).in(RadiansPerSecond);
+   public static final double MAX_ANGULAR_RATE_RPS = RotationsPerSecond.of(2.0).in(RadiansPerSecond);
 
    /** Fraction of max speed/rate applied as joystick deadband. */
    public static final double DEADBAND_PERCENT   = 0.14;
@@ -64,7 +64,7 @@ public final class Constants {
 
    public static class Intake {
 
-    public static final double INTAKE_SPEED = 0.6;
+    public static final double INTAKE_SPEED = 0.8;
     public static final double DEPLOY_SLOT0_KP = 5.0;
     public static final double DEPLOY_SLOT1_KP = 1.5;
     public static final double DeploySpeed = 0.4;
@@ -81,6 +81,8 @@ public final class Constants {
 public static class Score{
 
   public static final double ScoreSpeed = 0.8;
+  public static final double ScoreSpeedreverse = 0.6;
+
   public static final double PivotMax = 0.0;
   public static final double PrettyPivotHighMax = 0.0;
   public static final double PivotHighMin = 0.0;
