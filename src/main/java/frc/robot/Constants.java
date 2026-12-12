@@ -64,16 +64,16 @@ public final class Constants {
 
    public static class Intake {
 
-    public static final double INTAKE_SPEED = 0.8;
+    public static final double INTAKE_SPEED = 0.6;
     public static final double DEPLOY_SLOT0_KP = 5.0;
     public static final double DEPLOY_SLOT1_KP = 1.5;
     public static final double DeploySpeed = 0.4;
-    public static final double AutoDeploySpeed = 0.2;
+    public static final double AutoDeploySpeed = 0.4;
 
     public static final double DEPLOY_MIN = 2.0;
     public static final double DEPLOY_MAX = 0.1;
     public static final double PRETTYDEPLOY_MAX = 30.0;
-    public static final double PRETTYDEPLOY_MID = 115.0;
+    public static final double PRETTYDEPLOY_MID = 110.0;
     public static final double BALL_POSITION = 4;
 
   }

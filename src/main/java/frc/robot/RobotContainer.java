@@ -123,13 +123,13 @@ public class RobotContainer {
       drivetrain.applyRequest(() -> drive.withVelocityY(0.4 * MaxSpeed)
                               .withVelocityX(0 * MaxSpeed)
                               .withRotationalRate(0 * MaxAngularRate)
-    ).withTimeout(4.0),
+    ).withTimeout(2.5),
     drivetrain.applyRequest(() -> drive.withVelocityY(0 * MaxSpeed)
                               .withVelocityX(0 * MaxSpeed)
                               .withRotationalRate(0 * MaxAngularRate)
     ).withTimeout(1.0),
     
-    new ManualDeploy(intake, Constants.Intake.AutoDeploySpeed).withTimeout(0.5)
+    new ManualDeploy(intake, -Constants.Intake.AutoDeploySpeed).withTimeout(0.60)
     ));
     
 
@@ -234,14 +234,14 @@ public double getLeftY()
 
     // Schedule `exampleMethodCommand` when the Xbox controller's B button is pressed,
     // cancelling on release.
-    m_driverController.b().whileTrue(m_exampleSubsystem.exampleMethodCommand());
+    m_driverController.leftTrigger().whileTrue(m_exampleSubsystem.exampleMethodCommand());
     Player1.b().whileTrue(Commands.parallel(
       new ManualDeplolyWithinReason(intake, Constants.Intake.DeploySpeed),
       Commands.startEnd(() -> intake.outtake(), () -> intake.stopWheels())
     ));
     Player1.start().onTrue(drivetrain.runOnce(() -> drivetrain.seedFieldCentric()));
     Player1.x().onTrue(stowPosition());//reset the pos you drive in
-    Player1.leftTrigger().whileTrue(new RunOuttake(intake)); //Intake
+    Player1.b().whileTrue(new RunOuttake(intake)); //Intake
     Player1.rightTrigger().whileTrue(new ReverseScore(score));//shoot
     Player1.y().whileTrue(new ManualDeploy(intake, -Constants.Intake.DeploySpeed));// moves the intake down manualy
     Player1.a().whileTrue(new ManualPivot(score, Constants.Score.PivotSpeed)); //Moves Score down manualy
