@@ -25,20 +25,26 @@ import frc.robot.subsystems.Elevator;
 import frc.robot.subsystems.ExampleSubsystem;
 import frc.robot.subsystems.Intake;
 import frc.robot.subsystems.Score;
+import pabeles.concurrency.IntOperatorTask.Max;
 import frc.robot.Telemetry;
 
 import com.ctre.phoenix6.swerve.SwerveModule.DriveRequestType;
 import com.ctre.phoenix6.swerve.SwerveRequest;
 
 import edu.wpi.first.wpilibj.GenericHID;
+import edu.wpi.first.wpilibj.simulation.SendableChooserSim;
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
+import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import edu.wpi.first.wpilibj2.command.button.RobotModeTriggers;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import edu.wpi.first.wpilibj2.command.Commands;
+import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
+import com.pathplanner.lib.auto.AutoBuilder;
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
@@ -89,12 +95,33 @@ public class RobotContainer {
     public int BottonHumanArcade = 3;
     public int BottonFourArcade = 2;
     public int BottonSevenArcade = 1;
+
+  private final SendableChooser<Command> autoChooser;
+
+
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
     // Configure the trigger bindings
     intake = new Intake();
     score = new Score();
     elevator = new Elevator();
+
+
+  autoChooser = new SendableChooser<>();
+  autoChooser.addOption("move", new SequentialCommandGroup(
+    drivetrain.applyRequest(() -> drive.withVelocityY(0.4 * MaxSpeed)
+                              .withVelocityX(0 * MaxSpeed)
+                              .withRotationalRate(0 * MaxAngularRate)
+    ).withTimeout(4.0),
+    drivetrain.applyRequest(() -> drive.withVelocityY(0 * MaxSpeed)
+                              .withVelocityX(0 * MaxSpeed)
+                              .withRotationalRate(0 * MaxAngularRate)
+    )
+  ));
+
+
+
+    SmartDashboard.putData("Auto Chooser", autoChooser);
 
     configureBindings();}
 
@@ -302,7 +329,9 @@ private Command pivotThenElevator(double pivotDeg, Elevator.Setpoint elevatorTar
    */
   public Command getAutonomousCommand() {
     // An example command will be run in autonomous
-    return Autos.exampleAuto(m_exampleSubsystem);
+    //return Autos.exampleAuto(m_exampleSubsystem);
+    return autoChooser.getSelected();
+
   }
 
   public void seedFieldOrient() {
