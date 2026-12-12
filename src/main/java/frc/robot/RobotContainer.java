@@ -15,6 +15,7 @@ import frc.robot.commands.ManualDeplolyWithinReason;
 import frc.robot.commands.ManualDeploy;
 import frc.robot.commands.ManualPivot;
 import frc.robot.commands.ManualReverse;
+import frc.robot.commands.MidDeploy;
 import frc.robot.commands.ReverseScore;
 import frc.robot.commands.RunIntake;
 import frc.robot.commands.RunOuttake;
@@ -253,7 +254,7 @@ public double getLeftY()
     //Player1.rightBumper().whileTrue(new AutoPivotStart(score, Constants.Score.PivotSpeed));
 
     Player2.a().onTrue(Commands.runOnce(() -> toggleStart()));
-    Player2.b().whileTrue(maxPosition());//level 3;
+    //Player2.b().whileTrue(maxPosition());//level 3;
     Player2.x().whileTrue( middlePosition());// level 2;
     Player2.povUp().onTrue(stowPosition());// only use if told 
     Player2.leftBumper().whileTrue(new ManualDeploy(intake, -Constants.Intake.DeploySpeed));// moves the intake down manualy
@@ -313,6 +314,14 @@ private Command pivotThenElevator(double pivotDeg, Elevator.Setpoint elevatorTar
       .withTimeout(3)
       .finallyDo(() -> score.stoppivot());
   }
+  private Command ovenPosition(){
+    return Commands.sequence(
+      int
+    )
+      
+  
+  }
+
 
   private void toggleStart(){
     inStart = !inStart;

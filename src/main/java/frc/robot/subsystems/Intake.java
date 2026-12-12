@@ -104,7 +104,7 @@ public void stopWheels() {
 public void midDeploy (double speed){
   double currentAngle = getAngleEncoder();
   // Safety Check: If we are at/past the maximum limit and trying to move higher (positive speed)
-   if (currentAngle >= Constants.Intake.PRETTYDEPLOY_MID && speed < 0) {
+   if (currentAngle >= Constants.Intake.PRETTYDEPLOY_MID && speed > 0) {
     stopDeploy();
   } 
   else {
