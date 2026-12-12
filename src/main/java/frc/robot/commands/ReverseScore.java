@@ -13,9 +13,7 @@ public class ReverseScore extends Command {
   Score score;
   /** Creates a new ReverseScore. */
   public ReverseScore(Score out) {
-    score = out;
-    addRequirements(out);
-    // Use addRequirements() here to declare subsystem dependencies.
+    score = out;    // Use addRequirements() here to declare subsystem dependencies.
   }
 
   // Called when the command is initially scheduled.
